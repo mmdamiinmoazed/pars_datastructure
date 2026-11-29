@@ -28,7 +28,7 @@ for (x, y, w, h) in eyes:
         2
     )
 
-cv2.imshow("Body Detection", image)
+cv2.imshow("Eye Detection", image)
 
 cv2.imwrite("result.jpg", image)
 
