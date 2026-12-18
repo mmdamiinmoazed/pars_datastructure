@@ -12,7 +12,7 @@ def home() :
     error = None
 
     if request.method == "POST":
-
+        print("POST METHOD")
         city = request.form.get("city")
 
         geo_url = "https://geocoding-api.open-meteo.com/v1/search"
@@ -52,13 +52,20 @@ def home() :
         else:
             error = "City not found!"
 
-    return render_template(
-        "index.html",
-        temperature=temperature,
-        city=city,
-        error=error
-    )
-
+        return render_template(
+            "index.html",
+            temperature=temperature,
+            city=city,
+            error=error
+        )
+    elif request.method == 'GET' : 
+        print("GET METHOD")
+        return render_template(
+            "index.html",
+            temperature=temperature,
+            city=city,
+            error=error
+        )
 
 if __name__ == "__main__":
     app.run(debug=True)
